@@ -275,36 +275,7 @@ All configuration lives in `FrameworkConfig.java`. The key values:
 
 ---
 
-## 11. What Was Fixed & Enhanced
-
-The original project had the following issues, all of which have been resolved:
-
-| # | Original Issue | Fix Applied |
-|---|---------------|-------------|
-| 1 | Hardcoded driver path (`C:\Users\Keo\Downloads\...`) | **WebDriverManager** – zero-config, cross-platform |
-| 2 | All tests used `EdgeDriver` only | **DriverFactory** supports Chrome, Firefox, Edge via `-Dbrowser` |
-| 3 | No base test class – driver setup copy-pasted in every test | **`BaseTest`** centralises browser lifecycle |
-| 4 | No login step before Cart / Inventory / Checkout / Logout tests | All tests have a `@BeforeMethod` that logs in first |
-| 5 | `CartPage` stored `EdgeDriver` field but received `WebDriver` – NPE at runtime | Fixed field type, constructor, and all usages |
-| 6 | `InventoryPage.assertCartIsEmpty()` asserted `isDisplayed()` is `false` on a container that always exists | Now asserts the **badge** (which only renders when count > 0) is absent |
-| 7 | `CheckoutPage.assertCheckoutComplete()` called `isDisplayed()` without asserting the result | Replaced with a proper `Assert.assertEquals` on the header text |
-| 8 | `CheckoutPage.verifyItemsInCheckout()` only found the **first** element, not a specific item | List-based search: finds by name then verifies the paired price |
-| 9 | `CheckoutTest` called `verifyItemsInCheckout` without ever filling in personal details | Full flow: fill → continue → overview → finish |
-| 10 | `CartTest.cartItemsTest` tried to verify items without logging in or adding them | Proper `@BeforeMethod` does login + add items + navigate to cart |
-| 11 | Implicit wait only – timing issues on slow pages | **`WaitUtils`** explicit waits throughout; implicit wait set to 0 |
-| 12 | No `testng.xml` – tests ran in undefined order | Full suite XML with smoke + regression groups |
-| 13 | No test data separation | **`@DataProvider`** classes in `data/` package |
-| 14 | No logging | **SLF4J + Logback** – console + rolling file |
-| 15 | No failure screenshots | **`ScreenshotUtils`** + **`TestListener`** auto-capture |
-| 16 | No HTML report | **ExtentReports** with dark theme, system info, screenshot embedding |
-| 17 | Java compiler source set to `25` (non-existent) | Set to `17` (LTS) |
-| 18 | Inconsistent use of `WebDriver` vs `EdgeDriver` types | All page objects use `WebDriver` interface |
-| 19 | Test classes in root package, pages in a relative `pages/` sub-folder | Proper `com.saucedemo.tests` and `com.saucedemo.pages` packaging |
-| 20 | No assertions on login success | Login page returns `InventoryPage`; inventory loaded assertion added |
-
----
-
-## 12. Extending the Framework
+## 11. Extending the Framework
 
 ### Add a new page
 1. Create `src/test/java/com/saucedemo/pages/YourPage.java` extending `BasePage`.
