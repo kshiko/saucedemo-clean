@@ -1,0 +1,27 @@
+# Maven build artifacts
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# Test outputs (generated at runtime – not committed)
+test-output/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Secrets / environment overrides – never commit these
+*.env
+local.properties

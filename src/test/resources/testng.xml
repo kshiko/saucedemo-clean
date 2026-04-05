@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    SauceDemo Automation Test Suite
+    ================================
+    Run with Maven:  mvn test
+    Run headless:    mvn test -Dheadless=true
+    Run in Firefox:  mvn test -Dbrowser=firefox
+    Run one group:   mvn test -Dgroups=smoke
+-->
+<suite name="SauceDemo Automation Suite" verbose="1" thread-count="1">
+
+    <!-- Global listener: handles ExtentReports + screenshots on failure -->
+    <listeners>
+        <listener class-name="com.saucedemo.listeners.TestListener"/>
+    </listeners>
+
+    <!-- ── Smoke group: fastest subset for CI gate ─────────────────────── -->
+    <test name="Smoke Tests" group-by-instances="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.saucedemo.tests.LoginTest"/>
+            <class name="com.saucedemo.tests.InventoryTest"/>
+            <class name="com.saucedemo.tests.CartTest"/>
+            <class name="com.saucedemo.tests.CheckoutTest"/>
+            <class name="com.saucedemo.tests.LogoutTest"/>
+        </classes>
+    </test>
+
+    <!-- ── Full regression ─────────────────────────────────────────────── -->
+    <test name="Regression Tests">
+        <classes>
+            <class name="com.saucedemo.tests.LoginTest"/>
+            <class name="com.saucedemo.tests.InventoryTest"/>
+            <class name="com.saucedemo.tests.CartTest"/>
+            <class name="com.saucedemo.tests.CheckoutTest"/>
+            <class name="com.saucedemo.tests.LogoutTest"/>
+        </classes>
+    </test>
+
+</suite>
